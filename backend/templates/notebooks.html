@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Daftarlarim{% endblock %}
+{% block content %}
+<h1>Daftarlarim</h1>
+
+<form class="card row" method="post" action="/notebooks">
+  <input name="name" placeholder="Yangi daftar nomi, masalan: Kategoriyalar nazariyasi" required maxlength="100">
+  <button style="white-space:nowrap">+ Yaratish</button>
+</form>
+
+{% for nb in notebooks %}
+  <a class="card" href="/notebooks/{{ nb.id }}">
+    <strong>{{ nb.name }}</strong>
+    <div class="muted">{{ nb.item_count }} ta yozuv · {{ nb.created|date }}</div>
+  </a>
+{% else %}
+  <p class="muted">Hali daftar yo'q.</p>
+{% endfor %}
+{% endblock %}

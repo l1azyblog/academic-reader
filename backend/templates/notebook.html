@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ notebook.name }}{% endblock %}
+{% block content %}
+<a href="/notebooks" class="muted">← Daftarlar</a>
+
+<div class="row between">
+  <h1>{{ notebook.name }}</h1>
+  <form method="post" action="/notebooks/{{ notebook.id }}/delete"
+        onsubmit="return confirm('Daftar va ichidagi barcha yozuvlar o‘chirilsinmi?')">
+    <button class="btn-danger">Daftarni o'chirish</button>
+  </form>
+</div>
+
+{% for item in items %}
+  <a class="card" href="/item/{{ item.id }}">
+    <span class="tag">{{ "So'z" if item.kind == "word" else "Gap" }}</span>
+    <p style="margin:8px 0 4px"><strong>{{ item.text[:200] }}{% if item.text|length > 200 %}…{% endif %}</strong></p>
+    <div class="muted">{{ item.created|date }}</div>
+  </a>
+{% else %}
+  <div class="card muted">Bu daftar hozircha bo'sh. Kengaytma orqali so'z yoki gap saqlang.</div>
+{% endfor %}
+{% endblock %}

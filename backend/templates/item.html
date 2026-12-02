@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ item.text[:60] }}{% endblock %}
+{% block content %}
+<a href="/notebooks/{{ item.notebook_id }}" class="muted">← {{ item.notebook_name }}</a>
+
+<div class="card" style="margin-top:12px">
+  <span class="tag">{{ "So'z" if item.kind == "word" else "Gap" }}</span>
+  <h1>{{ item.text }}</h1>
+
+  {% if word %}
+    {% if word.phonetic %}<p class="muted">{{ word.phonetic }}</p>{% endif %}
+
+    <h3>Ma'nolari</h3>
+    <ol>
+      {% for s in word.senses %}
+        <li><em>{{ s.part_of_speech }}</em>: {{ s.definition }}</li>
+      {% endfor %}
+    </ol>
+
+    {% if word.examples %}
+      <h3>Qo'llanish misollari</h3>
+      <ol type="a">
+        {% for e in word.examples %}<li>{{ e }}</li>{% endfor %}
+      </ol>
+    {% endif %}
+  {% else %}
+    <h3>Izoh</h3>
+    <div style="white-space:pre-wrap">{{ item.meaning }}</div>
+  {% endif %}
+</div>
+
+{% if item.context %}
+  <div class="card">
+    <h3 style="margin-top:0">Matndagi konteksti</h3>
+    <p>{{ item.context }}</p>
+    {% if item.source_url and item.source_url.startswith(("http://", "https://")) %}
+      <a href="{{ item.source_url }}" target="_blank" rel="noopener">Manbani ochish ↗</a>
+    {% endif %}
+  </div>
+{% endif %}
+
+<div class="card row between">
+  <span class="muted">
+    Saqlangan: {{ item.created|date }}
+    {% if due %} · Keyingi takrorlash: {{ due|date }}{% endif %}
+  </span>
+  <form method="post" action="/item/{{ item.id }}/delete"
+        onsubmit="return confirm('Bu yozuv o‘chirilsinmi?')">
+    <button class="btn-danger">O'chirish</button>
+  </form>
+</div>
+{% endblock %}

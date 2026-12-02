@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Sozlamalar{% endblock %}
+{% block content %}
+<h1>Sozlamalar</h1>
+
+<div class="card">
+  <h3 style="margin-top:0">Akkaunt</h3>
+  <p>{{ account.email }}</p>
+  <p class="muted">Ro'yxatdan o'tgan sana: {{ account.created|date }}</p>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">Ma'lumotlaringiz sizniki</h3>
+  <p class="muted">Barcha daftar va yozuvlaringizni bitta fayl qilib yuklab oling.</p>
+  <a class="btn" href="/export">⬇ Ma'lumotlarni yuklab olish (JSON)</a>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0; color:var(--danger)">Akkauntni o'chirish</h3>
+  <p class="muted">Akkaunt va barcha ma'lumotlar butunlay o'chiriladi. Buni qaytarib bo'lmaydi.</p>
+  <form method="post" action="/account/delete"
+        onsubmit="return confirm('Rostdan ham akkaunt va barcha ma‘lumotlar butunlay o‘chirilsinmi?')">
+    <button class="btn-danger">Akkauntni o'chirish</button>
+  </form>
+</div>
+{% endblock %}

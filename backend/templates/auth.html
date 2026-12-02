@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ "Kirish" if mode == "login" else "Ro'yxatdan o'tish" }}{% endblock %}
+{% block content %}
+<div class="auth card">
+  <h2>{{ "Kirish" if mode == "login" else "Ro'yxatdan o'tish" }}</h2>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <form method="post" action="/{{ mode }}">
+    <input type="email" name="email" placeholder="Email" value="{{ email }}" required>
+    <input type="password" name="password" placeholder="Parol (kamida 8 belgi)" required minlength="8">
+    <button>{{ "Kirish" if mode == "login" else "Akkaunt yaratish" }}</button>
+  </form>
+
+  <p class="muted">
+    {% if mode == "login" %}
+      Akkauntingiz yo'qmi? <a href="/register">Ro'yxatdan o'ting</a>
+    {% else %}
+      Akkauntingiz bormi? <a href="/login">Kiring</a>
+    {% endif %}
+  </p>
+</div>
+{% endblock %}
