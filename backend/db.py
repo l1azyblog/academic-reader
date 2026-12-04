@@ -1,8 +1,10 @@
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
+import os
+# ...
+DB_PATH = Path(os.getenv("DB_PATH", Path(__file__).parent / "reader.db"))
 
-DB_PATH = Path(__file__).parent / "reader.db"
 
 
 @contextmanager
@@ -77,4 +79,5 @@ CREATE INDEX IF NOT EXISTS idx_cache_last_used ON cache(last_used);
 
 def init_db():
     with get_db() as db:
+        db.execute("PRAGMA journal_mode=WAL")   # o'qish va yozish bir-birini to'smaydi
         db.executescript(SCHEMA)

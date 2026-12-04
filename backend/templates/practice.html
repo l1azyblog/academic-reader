@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Takrorlash{% endblock %}
+{% block content %}
+<h1>Takrorlash</h1>
+
+{% if not total %}
+  <div class="card muted">Hali saqlangan yozuv yo'q. Kengaytma orqali so'z yoki gap saqlang.</div>
+{% else %}
+  <div class="card row between">
+    <div>
+      <strong>Barcha daftarlar</strong>
+      <div class="muted">{{ total }} ta yozuv · hozir takrorlash: {{ due }} ta</div>
+    </div>
+    <div class="row">
+      <a class="btn" href="/practice/cards">Kartochkalar</a>
+      <a class="btn" href="/practice/quiz">Test</a>
+    </div>
+  </div>
+
+  {% for nb in notebooks if nb.total %}
+    <div class="card row between">
+      <div>
+        <strong>{{ nb.name }}</strong>
+        <div class="muted">{{ nb.total }} ta yozuv · hozir takrorlash: {{ nb.due }} ta</div>
+      </div>
+      <div class="row">
+        <a class="btn" href="/practice/cards?notebook={{ nb.id }}">Kartochkalar</a>
+        <a class="btn" href="/practice/quiz?notebook={{ nb.id }}">Test</a>
+      </div>
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

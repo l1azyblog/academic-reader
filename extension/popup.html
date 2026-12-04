@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Academic Reader</h1>
+
+  <section>
+    <div id="loggedOut" hidden>
+      <form id="loginForm">
+        <input id="username" placeholder="Login" autocomplete="username" required>
+        <input id="password" type="password" placeholder="Parol" autocomplete="current-password" required>
+        <button type="submit">Kirish</button>
+      </form>
+      <p class="small">Akkauntingiz yo'qmi? <a href="#" data-open="/register">Ro'yxatdan o'ting</a></p>
+    </div>
+    <div id="loggedIn" hidden>
+      <p>Kirgan: <b id="who"></b></p>
+      <div class="row">
+        <button data-open="/">Saytni ochish</button>
+        <button id="logout" class="ghost">Chiqish</button>
+      </div>
+    </div>
+    <p id="accountMsg" class="msg"></p>
+  </section>
+
+  <section>
+    <h2>Gemini (gaplar izohi)</h2>
+    <label>API kalit
+      <input id="key" type="password" autocomplete="off" placeholder="AIza…">
+    </label>
+    <label>Model <input id="model" autocomplete="off"></label>
+    <label>Izoh tili
+      <select id="lang">
+        <option value="uz">O'zbekcha</option>
+        <option value="en">Oddiy inglizcha</option>
+        <option value="ru">Ruscha</option>
+      </select>
+    </label>
+    <div class="row">
+      <button id="saveKey">Saqlash</button>
+      <button id="testKey" class="ghost">Tekshirish</button>
+    </div>
+    <p class="small">
+      Kalit faqat shu brauzerda saqlanadi, bizning serverga yuborilmaydi.
+      <a href="https://aistudio.google.com/apikey" target="_blank">Kalit olish</a> ·
+      <a href="#" id="removeKey" hidden>Kalitni o'chirish</a>
+    </p>
+    <p id="keyMsg" class="msg"></p>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

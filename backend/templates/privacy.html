@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Maxfiylik siyosati{% endblock %}
+{% block content %}
+<h1>Maxfiylik siyosati</h1>
+<div class="card">
+  <h3 style="margin-top:0">Nimalarni saqlaymiz</h3>
+  <ul>
+    <li><b>Akkaunt:</b> email va parolning shifrlangan hash'i (asl parol saqlanmaydi).</li>
+    <li><b>Siz saqlagan yozuvlar:</b> belgilangan so'z yoki gap, uning izohi, atrofidagi gap va sahifa manzili. Faqat "Saqlash" tugmasini bosganingizda.</li>
+    <li><b>Takrorlash holati:</b> qaysi yozuvni qachon takrorlash kerakligi.</li>
+    <li><b>Cookie:</b> faqat kirganingizni bildiruvchi bitta "token" cookie. Reklama yoki kuzatuv cookie'lari yo'q.</li>
+  </ul>
+  <h3>Uchinchi tomon xizmatlari</h3>
+  <ul>
+    <li><b>Lug'at:</b> belgilangan bitta so'z ma'nosini olish uchun serverimiz orqali dictionaryapi.dev ga yuboriladi. Natija foydalanuvchiga bog'lanmagan holda keshlanadi.</li>
+    <li><b>Gemini:</b> gap izohi uchun matn brauzeringizdan to'g'ridan-to'g'ri Google Gemini API'ga <i>sizning o'z kalitingiz</i> bilan yuboriladi. Kalit va bu matnlar serverimizga kelmaydi; Google shartlari amal qiladi.</li>
+  </ul>
+  <h3>Kengaytma</h3>
+  <p>Kengaytma sahifalardagi matnni o'zi o'qib yubormaydi: tarmoqqa faqat siz belgilab, "AR" tugmasini bosgan matn ketadi.</p>
+  <h3>Sizning huquqlaringiz</h3>
+  <p>Ma'lumotlar sotilmaydi va boshqalarga berilmaydi. Sozlamalar sahifasida barcha ma'lumotlaringizni yuklab olishingiz yoki akkauntni butunlay o'chirishingiz mumkin.</p>
+  <p class="muted">Aloqa: you@example.com</p>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">Summary (English)</h3>
+  <p class="muted">We store your email, a hashed password, and the words/sentences you explicitly save (with their explanation, surrounding sentence and page URL). Single words are looked up via dictionaryapi.dev through our server. Sentence explanations are sent directly from your browser to Google Gemini with your own API key; the key and that text never reach our server. The extension sends nothing until you select text and click its button. No ads, no analytics, no selling of data. You can export or delete all your data in Settings.</p>
+</div>
+{% endblock %}

@@ -6,8 +6,10 @@ from fastapi import APIRouter, Cookie, Form, HTTPException, Request
 from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from auth import current_user, login_user, logout_user, register_user
+from auth import current_user, login_user, logout_user, register_user, set_login_cookie
 from db import get_db
+
+
 
 router = APIRouter(include_in_schema=False)
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
@@ -33,7 +35,7 @@ def redirect(url: str) -> RedirectResponse:
 
 def login_and_redirect(token: str) -> RedirectResponse:
     resp = redirect("/notebooks")
-    resp.set_cookie("token", token, httponly=True, samesite="lax", max_age=COOKIE_AGE)
+    set_login_cookie(resp, token)
     return resp
 
 

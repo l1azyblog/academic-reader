@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Test natijasi{% endblock %}
+{% block content %}
+<style>
+  .ok  { color:#15803d; margin:4px 0; }
+  .bad { color:var(--danger); margin:4px 0; }
+  .q-body { white-space:pre-wrap; background:var(--bg); padding:12px; border-radius:8px; }
+</style>
+
+<a href="/practice" class="muted">← Takrorlash</a>
+<div class="card" style="text-align:center">
+  <h1>{{ score }} / {{ total }}</h1>
+  {% if score < total %}
+    <p class="muted">Xato javob berilgan yozuvlar 10 daqiqadan keyin kartochkalarda qayta chiqadi.</p>
+  {% endif %}
+  <div class="row" style="justify-content:center">
+    <a class="btn" href="/practice/quiz{% if notebook_id %}?notebook={{ notebook_id }}{% endif %}">Yana test</a>
+    <a class="btn" href="/practice/cards{% if notebook_id %}?notebook={{ notebook_id }}{% endif %}">Kartochkalar</a>
+  </div>
+</div>
+
+{% for r in results %}
+  <div class="card">
+    <div class="muted">{{ loop.index }}. {{ r.prompt }}</div>
+    <p class="q-body">{{ r.body }}</p>
+    {% if r.correct %}
+      <p class="ok">✓ {{ r.answer_label }}</p>
+    {% else %}
+      <p class="bad">✗ Sizning javobingiz: {{ r.chosen_label }}</p>
+      <p class="ok">✓ To'g'ri javob: {{ r.answer_label }}</p>
+    {% endif %}
+    <a href="/item/{{ r.item_id }}" class="muted">Batafsil →</a>
+  </div>
+{% endfor %}
+{% endblock %}

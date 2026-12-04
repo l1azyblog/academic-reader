@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Test{% endblock %}
+{% block content %}
+<style>
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; margin-top:8px;
+         border:1px solid var(--border); border-radius:8px; cursor:pointer; }
+  .opt:hover { border-color:var(--accent); }
+  .opt input { width:auto; margin-top:5px; }
+  .opt:has(input:checked) { border-color:var(--accent); background:#eef2ff; }
+  .q-body { white-space:pre-wrap; background:var(--bg); padding:12px; border-radius:8px; }
+</style>
+
+<a href="/practice" class="muted">← Takrorlash</a>
+<h1>Test{% if notebook %}: {{ notebook.name }}{% endif %}</h1>
+
+{% if not questions %}
+  <div class="card muted">
+    Test tuzish uchun yozuvlar yetarli emas: bir xil turdagi (so'z yoki gap) kamida 2 ta
+    har xil yozuv kerak. Kengaytma orqali ko'proq saqlang.
+  </div>
+{% else %}
+  <form method="post" action="/practice/quiz">
+    <input type="hidden" name="quiz_id" value="{{ quiz_id }}">
+    {% for q in questions %}
+      <div class="card">
+        <div class="muted">{{ loop.index }}/{{ questions|length }} · {{ q.prompt }}</div>
+        <p class="q-body">{{ q.body }}</p>
+        {% for o in q.options %}
+          <label class="opt">
+            <input type="radio" name="q{{ q.item_id }}" value="{{ o.id }}" required>
+            <span>{{ o.label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    <button>Tekshirish</button>
+  </form>
+{% endif %}
+{% endblock %}

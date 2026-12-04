@@ -7,6 +7,9 @@ from fastapi import Cookie, Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from db import get_db
+import os
+
+COOKIE_SECURE = os.getenv("COOKIE_SECURE") == "1"   # serverda 1, localhost'da 0
 
 ITERATIONS = 200_000           # parolni shifrlash kuchi
 SESSION_DAYS = 30              # kirish necha kun amal qiladi
@@ -90,3 +93,9 @@ def current_user(token: str = Depends(get_token)) -> int:
             db.execute("DELETE FROM sessions WHERE token = ?", (token,))
             raise HTTPException(401, "Kirish muddati tugadi, qaytadan kiring")
         return row["user_id"]
+
+def set_login_cookie(response, token: str):
+    response.set_cookie(
+        "token", token, httponly=True, samesite="lax",
+        secure=COOKIE_SECURE, max_age=SESSION_DAYS * 86400,
+    )

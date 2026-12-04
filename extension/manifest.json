@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Academic Reader",
+  "version": "0.1.0",
+  "description": "Ilmiy matndagi so'z va gaplarni izohlaydi va daftaringizga saqlaydi.",
+  "permissions": ["storage", "cookies"],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "exclude_matches": ["http://localhost:8000/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "Academic Reader", "default_popup": "popup.html" }
+}

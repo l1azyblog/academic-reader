@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Kartochkalar{% endblock %}
+{% block content %}
+<style>
+  .flash { text-align:center; padding:32px 20px; }
+  .front { font-size:22px; font-weight:600; margin:12px 0; }
+  .front.long { font-size:17px; font-weight:500; text-align:left; }
+  details > summary { list-style:none; cursor:pointer; color:var(--accent); margin-top:12px; }
+  details > summary::-webkit-details-marker { display:none; }
+  details[open] > summary { display:none; }
+  .answer { border-top:1px solid var(--border); margin-top:16px; padding-top:16px; text-align:left; }
+  .grades { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:16px; }
+  .grades button { display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px; }
+  .grades small { font-size:12px; opacity:.85; }
+  .g-again { background:var(--danger); }
+  .g-hard  { background:#d97706; }
+  .g-easy  { background:#15803d; }
+</style>
+
+<a href="/practice" class="muted">← Takrorlash</a>
+<div class="row between">
+  <h1>Kartochkalar{% if notebook %}: {{ notebook.name }}{% endif %}</h1>
+  <span class="muted">Qoldi: {{ left }}</span>
+</div>
+
+{% if card %}
+  <div class="card flash">
+    <span class="tag">{{ "So'z" if card.kind == "word" else "Gap" }}</span>
+    <p class="front {{ 'long' if card.kind == 'sentence' }}">{{ card.text }}</p>
+    {% if card.kind == "word" and card.context %}
+      <p class="muted">{{ card.context }}</p>
+    {% endif %}
+
+    <details>
+      <summary>Javobni ko'rish</summary>
+      <div class="answer">
+        {% if word %}
+          {% if word.phonetic %}<p class="muted">{{ word.phonetic }}</p>{% endif %}
+          <ol>
+            {% for s in word.senses %}
+              <li>{% if s.part_of_speech %}<em>{{ s.part_of_speech }}</em>: {% endif %}{{ s.definition }}</li>
+            {% endfor %}
+          </ol>
+          {% if word.examples %}<p class="muted">Misol: {{ word.examples[0] }}</p>{% endif %}
+        {% else %}
+          <div style="white-space:pre-wrap">{{ card.meaning }}</div>
+        {% endif %}
+
+        <form method="post" action="/practice/cards/{{ card.id }}" class="grades">
+          <input type="hidden" name="notebook" value="{{ notebook.id if notebook else '' }}">
+          {% for key, text, q in grades %}
+            <button name="grade" value="{{ key }}" class="g-{{ key }}">
+              {{ text }}<small>{{ previews[key] }}</small>
+            </button>
+          {% endfor %}
+        </form>
+      </div>
+    </details>
+  </div>
+{% else %}
+  <div class="card flash">
+    <h2>🎉 Hozircha takrorlash uchun kartochka yo'q</h2>
+    {% if next_wait %}<p class="muted">Keyingisi {{ next_wait }}dan keyin.</p>{% endif %}
+    <a class="btn" href="/practice/quiz{% if notebook %}?notebook={{ notebook.id }}{% endif %}">Test ishlash</a>
+  </div>
+{% endif %}
+{% endblock %}

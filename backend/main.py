@@ -2,7 +2,6 @@ import time
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Response
-from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from auth import current_user, get_token, login_user, logout_user, register_user
@@ -10,20 +9,13 @@ from db import get_db, init_db
 from dictionary import define_word
 
 from pages import router as pages_router
+from practice import router as practice_router   # ← yangi
 
+from auth import current_user, get_token, login_user, logout_user, register_user, set_login_cookie
 
 
 init_db()
 app = FastAPI(title="Academic Reader API")
-
-# Kengaytmadan keladigan so'rovlarga ruxsat
-app.add_middleware(
-    CORSMiddleware,
-    allow_origin_regex=r"chrome-extension://.*",
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 
 # ---------- Kiruvchi ma'lumot shakllari ----------
@@ -59,8 +51,6 @@ def own_notebook(db, notebook_id: int, user_id: int):
     return nb
 
 
-def set_login_cookie(response: Response, token: str):
-    response.set_cookie("token", token, httponly=True, samesite="lax", max_age=30 * 86400)
 
 
 # ---------- Kirish ----------
@@ -192,3 +182,5 @@ def export_data(user_id: int = Depends(current_user)):
         return {"exported_at": time.time(), "notebooks": notebooks, "items": items}
 
 app.include_router(pages_router)
+
+app.include_router(practice_router)              # ← yangi

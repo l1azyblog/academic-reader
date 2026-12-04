@@ -42,6 +42,7 @@
       <a class="logo" href="/">📚 Academic Reader</a>
       {% if user %}
         <a href="/notebooks">Daftarlar</a>
+        <a href="/practice">Takrorlash</a>
         <a href="/settings">Sozlamalar</a>
         <form method="post" action="/logout" style="margin:0">
           <button class="btn-danger" style="padding:6px 12px">Chiqish</button>
@@ -53,5 +54,6 @@
     </nav>
   </header>
   <main>{% block content %}{% endblock %}</main>
+  <footer style="text-align:center;padding:20px" class="muted"><a href="/privacy">Maxfiylik siyosati</a></footer>
 </body>
 </html>
